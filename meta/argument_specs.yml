@@ -125,24 +125,19 @@ argument_specs:
         options:
           docker_release:
             type: dict
-            required: true
             description: Checksums for the Docker C(.tgz) file.
             options: &arch
               aarch64:
                 type: str
-                required: true
                 description: Checksum for aarch64.
               x86_64:
                 type: str
-                required: true
                 description: Checksum for x86_64.
           docker_rootless_release:
             type: dict
-            required: true
             description: Checksums for the C(docker-rootless-extras) file.
             options: *arch
           docker_compose_release:
             type: dict
-            required: true
             description: Checksums for the C(docker-compose) binary.
             options: *arch
