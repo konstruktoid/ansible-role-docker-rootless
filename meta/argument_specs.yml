@@ -1,0 +1,143 @@
+---
+argument_specs:
+  main:
+    short_description: Docker daemon installation, with rootless support
+    options:
+      configure_sysctl:
+        type: bool
+        default: true
+        description: Configure the sysctl settings written to C(docker_sysctl_file).
+      create_docker_user:
+        type: bool
+        default: true
+        description: Create the C(docker_user) user and group.
+      install_dependencies:
+        type: bool
+        default: true
+        description: Install the required packages, and the Docker packages if C(docker_rootful) is true.
+      docker_add_alias:
+        type: bool
+        default: true
+        description: Add a C(docker) alias, or a C(docker_rootless.sh) script, for the Ansible user.
+      docker_allow_ping:
+        type: bool
+        default: false
+        description: Allow unprivileged users to open ICMP echo sockets, requires C(configure_sysctl).
+      docker_allow_privileged_ports:
+        type: bool
+        default: false
+        description: Allow exposing privileged ports (< 1024), requires C(configure_sysctl).
+      docker_arch:
+        type: str
+        default: "{{ ansible_facts.architecture }}"
+        description: Architecture used when downloading the binaries, C(aarch64) or C(x86_64).
+      docker_compose:
+        type: bool
+        default: false
+        description: Install Docker Compose.
+      docker_compose_release:
+        type: str
+        default: v5.8.1
+        description: Docker Compose release to download when C(docker_rootful) is false.
+      docker_compose_url:
+        type: str
+        default: https://github.com/docker/compose/releases/download
+        description: Base URL for the Docker Compose download.
+      docker_daemon_json_template:
+        type: str
+        default: daemon.json.j2
+        description: Template used for the Docker C(daemon.json).
+      docker_driver_network:
+        type: str
+        default: slirp4netns
+        description: RootlessKit network driver.
+      docker_driver_port:
+        type: str
+        default: builtin
+        description: RootlessKit port driver.
+      docker_migrate_legacy_bin:
+        type: bool
+        default: true
+        description: Move the contents of C(~/bin) into C(~/.local/bin) when C(docker_rootful) is false.
+      docker_release:
+        type: str
+        default: 29.10.2
+        description: Docker release to download when C(docker_rootful) is false.
+      docker_rootful:
+        type: bool
+        default: false
+        description: Install the Docker packages instead of the static binaries.
+      docker_rootful_enabled:
+        type: bool
+        default: false
+        description: Enable the rootful Docker daemon service when C(docker_rootful) is true.
+      docker_rootful_opts:
+        type: raw
+        default: false
+        description: Options for the rootful Docker daemon, C(false) uses the service template settings.
+      docker_rootful_service_template:
+        type: str
+        default: docker_rootful.service.j2
+        description: Template used for the rootful service.
+      docker_rootless_script_template:
+        type: str
+        default: docker_rootless.sh.j2
+        description: Template used for the C(docker_rootless.sh) script.
+      docker_rootless_service_template:
+        type: str
+        default: docker_rootless.service.j2
+        description: Template used for the rootless service.
+      docker_service_restart:
+        type: bool
+        default: true
+        description: Restart the rootless service when binaries, service files or C(daemon.json) change.
+      docker_sysctl_file:
+        type: str
+        default: /etc/sysctl.d/90-docker-rootless.conf
+        description: File the sysctl settings are written to.
+      docker_unattended_upgrades:
+        type: bool
+        default: false
+        description: Add the Docker repository to the unattended-upgrades origins on Debian family hosts.
+      docker_url:
+        type: str
+        default: "https://download.docker.com/linux/static/stable/{{ docker_arch }}"
+        description: Base URL for the Docker static binaries download.
+      docker_user:
+        type: str
+        default: dockeruser
+        description: Name of the user running the rootless Docker daemon.
+      docker_user_bashrc:
+        type: bool
+        default: false
+        description: Create a C(.bashrc) with Docker completion in the C(docker_user) home.
+      docker_user_uid:
+        type: raw
+        default: false
+        description: UID of the C(docker_user), C(false) lets the system decide.
+      docker_user_gid:
+        type: raw
+        default: false
+        description: GID of the C(docker_user), C(false) lets the system decide.
+      shasums:
+        type: dict
+        description: SHA-256 checksums per architecture for the downloaded files.
+        options:
+          docker_release:
+            type: dict
+            description: Checksums for the Docker C(.tgz) file.
+            options: &arch
+              aarch64:
+                type: str
+                description: Checksum for aarch64.
+              x86_64:
+                type: str
+                description: Checksum for x86_64.
+          docker_rootless_release:
+            type: dict
+            description: Checksums for the C(docker-rootless-extras) file.
+            options: *arch
+          docker_compose_release:
+            type: dict
+            description: Checksums for the C(docker-compose) binary.
+            options: *arch

@@ -34,7 +34,7 @@ Install the role with a `requirements.yml` entry such as:
 ---
 roles:
   - name: konstruktoid.docker_rootless
-    version: v2.10.0
+    version: v2.11.0
     src: https://github.com/konstruktoid/ansible-role-docker-rootless.git
     scm: git
 ```
@@ -65,13 +65,13 @@ docker_add_alias: true
 docker_allow_ping: false
 docker_allow_privileged_ports: false
 docker_compose: false
-docker_compose_release: v5.8.0
+docker_compose_release: v5.8.1
 docker_compose_url: https://github.com/docker/compose/releases/download
 docker_daemon_json_template: daemon.json.j2
 docker_driver_network: slirp4netns
 docker_driver_port: builtin
 docker_migrate_legacy_bin: true
-docker_release: 29.10.1
+docker_release: 29.10.2
 docker_rootful_enabled: false
 docker_rootful: false
 docker_rootful_opts: false
@@ -87,14 +87,14 @@ docker_user_uid: false
 docker_user_gid: false
 shasums:
   docker_release:
-    aarch64: a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e
-    x86_64: 061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962
+    aarch64: 99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f
+    x86_64: 6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9
   docker_rootless_release:
-    aarch64: 9b677eb3bb0ce21c4e6aae3e44678309250f1aa6fbc95f66a94de7b88b04e45b
-    x86_64: 11eb5fa9a88e5971e71713aa277dbd916b7d368c6625844cacffa1c42b8df60c
+    aarch64: 9cdadfde2a77c27308ed06d0b610e9ddaf8b21449cb38f99f674020de91fc932
+    x86_64: 6d5c1ca19b94d47a7fe07af0156fb1a228728880d2a45baaa013afa39bf2d200
   docker_compose_release:
-    aarch64: 1a9c918b2fb49b9c87f0018c64b5abd0d30715155e98dc939779fbaee6c414d3
-    x86_64: b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6
+    aarch64: e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce
+    x86_64: cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359
 ```
 
 Before using this role you first have to decide if you want to install Docker
