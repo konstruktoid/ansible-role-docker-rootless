@@ -24,7 +24,7 @@ clearly.
    any changes, plus `requirements.yml` for collection dependencies. `tasks/main.yml` includes the
    other `tasks/*.yml` files conditionally — trace which ones apply to the change (rootless vs.
    rootful, user management, sysctl, bashrc, compose).
-2. Follow `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md` — the
+2. Follow `AGENTS.md` and `.agents/instructions/*.md` — the
    authoritative security/quality rules for this repo (FQCN only, double-quoted strings, quoted
    octal `mode` with explicit `owner`/`group`, `docker_`-prefixed variable names, checksum
    verification on downloaded binaries, treat the `docker_user` account, subuid/subgid, sysctl,
