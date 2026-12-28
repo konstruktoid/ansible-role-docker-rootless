@@ -118,6 +118,7 @@
       loop_control:
         label: "{{ item.name }}"
 
+    # Guest flushes can stall sudo past the Ansible timeout on a busy host, and these disks are disposable.
     - name: Boot QEMU instances
       ansible.builtin.command:
         cmd: >-
@@ -129,7 +130,7 @@
           -pidfile {{ molecule_ephemeral_directory }}/{{ item.name }}.pid
           -drive if=pflash,format=raw,readonly=on,file={{ qemu_ovmf_code }}
           -drive if=pflash,format=raw,file={{ molecule_ephemeral_directory }}/{{ item.name }}-OVMF_VARS.fd
-          -drive if=virtio,format=qcow2,file={{ molecule_ephemeral_directory }}/{{ item.name }}.qcow2
+          -drive if=virtio,format=qcow2,cache=unsafe,file={{ molecule_ephemeral_directory }}/{{ item.name }}.qcow2
           -cdrom {{ molecule_ephemeral_directory }}/{{ item.name }}-seed.iso
           -netdev user,id=net0,hostfwd=tcp::{{ item.ssh_port }}-:22
           -device virtio-net-pci,netdev=net0
