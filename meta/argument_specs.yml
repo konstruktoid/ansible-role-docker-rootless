@@ -18,7 +18,9 @@ argument_specs:
       docker_add_alias:
         type: bool
         default: true
-        description: Add a C(docker) alias, or a C(docker_rootless.sh) script, for the Ansible user.
+        description:
+          - Add a C(docker) alias for the Ansible user when C(docker_rootful) is false.
+          - If this is false and C(docker_rootful) is true, a C(docker_rootless.sh) script is created instead.
       docker_allow_ping:
         type: bool
         default: false
@@ -98,7 +100,9 @@ argument_specs:
       docker_unattended_upgrades:
         type: bool
         default: false
-        description: Add the Docker repository to the unattended-upgrades origins on Debian family hosts.
+        description:
+          - Add the Docker repository to the unattended-upgrades origins on Debian family hosts.
+          - Requires C(docker_rootful), C(install_dependencies) and an installed C(unattended-upgrades) package.
       docker_url:
         type: str
         default: "https://download.docker.com/linux/static/stable/{{ docker_arch }}"

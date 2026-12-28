@@ -1,6 +1,6 @@
 # Docker rootless Ansible role
 
-An [Ansible](https://www.ansible.com/) role to configure install and configure
+An [Ansible](https://www.ansible.com/) role to install and configure
 a [Docker](https://www.docker.com/) daemon running as a non-root user.
 
 ```shell
@@ -228,7 +228,7 @@ Docker `daemon.json` configuration file template.
 
 Running containers is not that much different from when a rootful Docker daemon
 is used, but you still need to become the unprivileged user and adapt any paths
-to the user working directores.
+to the user working directories.
 
 If `docker_add_alias: true` is used with `docker_rootful: false`, the `docker` command will be
 available as usual for the Ansible user, too. Type `alias` in the shell to see the keyword
