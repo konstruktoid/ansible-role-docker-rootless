@@ -1,8 +1,20 @@
-# Repository Instructions for GitHub Copilot
+# Repository Instructions for Coding Agents
 
 This repository is a single Ansible role (`konstruktoid.docker_rootless`) that installs and
 configures a Docker daemon running rootless, with optional rootful support. Prefer secure-by-default,
 operationally reliable, maintainable, and auditable changes.
+
+These instructions apply to any coding agent, and to human contributors. `CLAUDE.md`
+imports this file, and `.claude/` only links to the rules and skills under `.agents/`, so make every
+content change here or there.
+
+## Further instructions
+- [`.agents/instructions/ansible-role.md`](.agents/instructions/ansible-role.md):
+  read before changing the role's YAML or Jinja templates.
+- [`.agents/instructions/github-actions.md`](.agents/instructions/github-actions.md):
+  read before changing `.github/workflows/`.
+- [`.agents/skills/ansible-verification-loop/SKILL.md`](.agents/skills/ansible-verification-loop/SKILL.md):
+  the verification loop for every change to the role.
 
 ## Mission and baseline
 - Preserve rootless-first security intent unless an explicit deviation is requested.

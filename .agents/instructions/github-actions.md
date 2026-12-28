@@ -1,5 +1,7 @@
 ---
-applyTo: ".github/workflows/**/*.yml,.github/workflows/**/*.yaml"
+paths:
+  - ".github/workflows/**/*.yml"
+  - ".github/workflows/**/*.yaml"
 ---
 
 # GitHub Actions Security Instructions
@@ -8,9 +10,9 @@ Apply these rules to workflow definitions (`lint.yml`, `molecule.yml`, `issues.y
 `dependency-review.yml`, `slsa.yml`).
 
 ## Security-first workflow design
-- Use least-privilege `permissions` at workflow/job scope; avoid implicit broad defaults (all current
-  workflows set `permissions: contents: read` at the top level — keep new/edited jobs consistent with
-  that, only widening a specific job when strictly required, as `slsa.yml`'s release job does for
+- Use least-privilege `permissions` at workflow/job scope; avoid implicit broad defaults (every
+  workflow sets `permissions: contents: read` at the top level except `scorecards.yml`, which sets
+  `read-all` — keep new/edited jobs at `contents: read`, only widening a specific job when strictly required, as `slsa.yml`'s release job does for
   `contents: write`).
 - Keep triggers narrow (`branches`, `paths`, event types) and avoid unnecessary execution scope.
 - Pin third-party actions to a commit SHA (existing pattern: `uses: owner/action@<sha> # vX.Y.Z`) —

@@ -1,5 +1,7 @@
 ---
-applyTo: "{tasks,handlers,defaults,vars,meta}/**/*.{yml,yaml},templates/**/*.j2"
+paths:
+  - "{tasks,handlers,defaults,vars,meta}/**/*.{yml,yaml}"
+  - "templates/**/*.j2"
 ---
 
 # Docker Rootless Role Instructions
