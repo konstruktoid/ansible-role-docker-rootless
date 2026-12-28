@@ -12,6 +12,12 @@ user to mitigate potential vulnerabilities in the daemon and the container
 runtime. ([docker](https://docs.docker.com/engine/security/rootless/))
 
 > **Note**
+> Ansible Galaxy support is deprecated because of the
+> [security incident at galaxy.ansible.com](https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041).
+> Install the role from GitHub instead, see [Requirements](#requirements).
+> The Galaxy metadata in `meta/main.yml` is still updated.
+
+> **Note**
 > There is a [SLSA](https://slsa.dev/) artifact present under the
 > [slsa action workflow](https://github.com/konstruktoid/ansible-role-docker-rootless/actions/workflows/slsa.yml)
 > for verification.
